@@ -1,0 +1,36 @@
+{%extends 'base.html'%}
+{%block title%}Admin dashboard{%endblock%}
+{%block content%}
+<div class="container">
+    <h1 class="text-success">Admin Dashboard</h1>
+    <a href="{%url 'add'%}"class="btn btn-primary mb-3">ADD STUDENT</a>
+    <table class="table table-success table striped-columns">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>First_name</btn btn-primaryth>
+            <th>Last_name</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>ACTIONS</th>
+        </tr>
+        </thead>
+        <tbody>
+        {%for x in records %}
+        </tbody>
+        <tr>
+               <td>{{x.id}}</td>
+               <td>{{x.first_name}}</td>
+               <td>{{x.last_name}}</td>
+               <td>{{x.age}}</td>
+               <td>{{x.course}}</td>
+            <td>
+                <a href="{%url 'update' x.id %}"class="btn btn-success">UPDATE</a>
+                <a href=""class="btn btn-primary">DELETE</a>
+
+            </td>
+        </tr>
+        {%endfor%}
+    </table>
+</div>
+{%endblock%}
